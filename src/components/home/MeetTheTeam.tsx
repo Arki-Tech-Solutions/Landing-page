@@ -19,6 +19,9 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
+/** true = "Founders" row and "Team" row with labels; false = one mixed grid. */
+const GROUP_ROWS = false;
+
 /** Section background: "light" (white with contour lines) or "dark" (navy). */
 const THEME: "light" | "dark" = "light";
 
@@ -110,21 +113,27 @@ export function MeetTheTeam({ theme = THEME }: { theme?: "light" | "dark" } = {}
             <p className={`mt-5 text-lg leading-relaxed ${t.intro}`}>{teamIntro.description}</p>
           </div>
         </Reveal>
-        {/* Founders in the first row, the wider team centred below; cards keep the same width in both rows. */}
-        {[
-          { label: teamIntro.foundersLabel, people: team.filter((m) => m.group === "founder") },
-          { label: teamIntro.teamLabel, people: team.filter((m) => m.group === "team") },
-        ]
+        {/* One mixed grid in the order of the team array (4 + 3, last row centred). To bring back the
+            separate "Founders" and "Team" rows with labels, set GROUP_ROWS to true. */}
+        {(GROUP_ROWS
+          ? [
+              { label: teamIntro.foundersLabel, people: team.filter((m) => m.group === "founder") },
+              { label: teamIntro.teamLabel, people: team.filter((m) => m.group === "team") },
+            ]
+          : [{ label: "", people: team }]
+        )
           .filter((g) => g.people.length > 0)
           .map((g, gi) => (
-            <div key={g.label} className={gi > 0 ? "mt-16" : undefined}>
+            <div key={g.label || "all"} className={gi > 0 ? "mt-16" : undefined}>
+              {g.label ? (
               <p className={`mb-6 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.2em] ${t.eyebrow}`}>
                 {g.label}
                 <span className={`h-px flex-1 ${theme === "light" ? "bg-border" : "bg-white/10"}`} aria-hidden />
               </p>
+              ) : null}
               <div className="flex flex-wrap justify-center gap-x-5 gap-y-10 lg:gap-6">
                 {g.people.map((m, i) => (
-                  <Reveal key={m.name} delay={0.08 * i} className="w-[calc(50%-0.625rem)] lg:w-[calc(25%-1.125rem)]">
+                  <Reveal key={m.name} delay={0.08 * (i % 4)} className="w-[calc(50%-0.625rem)] lg:w-[calc(25%-1.125rem)]">
                     <MemberCard m={m} t={t} />
                   </Reveal>
                 ))}

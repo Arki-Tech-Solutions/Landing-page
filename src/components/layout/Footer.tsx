@@ -128,11 +128,15 @@ export function Footer() {
       </div>
 
       <div className={wrap}>
-        <div className="grid grid-cols-1 items-center gap-y-6 border-t border-slate-800/90 py-8 min-[992px]:grid-cols-3">
-          <p className="text-center text-xs text-white/50 sm:text-sm min-[992px]:text-left">
+        {/* One row from tablet width up (so it stays a row when the browser is zoomed to 125–150%):
+            copyright on the left, legal links (and social icons, when set) on the right. The links never
+            break apart; if space runs out, the whole group moves to its own line. */}
+        <div className="flex flex-col items-center gap-6 border-t border-slate-800/90 py-8 md:flex-row md:flex-wrap md:justify-between md:gap-x-10 md:gap-y-4">
+          <p className="text-center text-xs text-white/50 sm:text-sm md:text-left">
             © {site.copyrightYear} {site.legalName}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:flex-row sm:gap-x-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:gap-x-4 md:flex-nowrap">
             <Link href={legalLinks[0].href} className="whitespace-nowrap transition-colors hover:text-white">
               {legalLinks[0].label}
             </Link>
@@ -146,12 +150,15 @@ export function Footer() {
               {legalLinks[2].label}
             </Link>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-5 min-[992px]:justify-end">
+          {socials.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-center gap-5">
             {socials.map((s) => (
               <a key={s.name} href={s.href} target="_blank" rel="noreferrer" aria-label={`${site.shortName} on ${s.label}`} className="text-slate-400 transition-colors hover:text-primary-light">
                 <SocialIcon name={s.name} />
               </a>
             ))}
+          </div>
+          ) : null}
           </div>
         </div>
       </div>
