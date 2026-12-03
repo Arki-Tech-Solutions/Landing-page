@@ -91,13 +91,10 @@ export const stats = {
   title: "Arki at a",
   highlight: "glance",
   description: "A focused team in Addis Ababa, building software for clients at home and abroad.",
-  // TODO(confirm): replace with real figures.
-  items: [
-    { value: 20, suffix: "+", label: "Products shipped for clients" },
-    { value: 6, suffix: "+", label: "Years average engineering experience" },
-    { value: 1, suffix: "", label: "Engineering hub (Addis Ababa)" },
-    { value: 50, suffix: "+", label: "Engineers in our network" },
-  ],
+  // TODO(real figures): the band is hidden while this list is empty. The old placeholders were
+  // 20+ products shipped, 6+ years average experience, 1 engineering hub, 50+ engineers in network.
+  // Put back only numbers that can be checked, e.g. { value: 7, suffix: "", label: "People on the team" }.
+  items: [] as { value: number; suffix?: string; label: string }[],
 };
 
 /**
@@ -299,13 +296,9 @@ export const contact = {
   highlight: "Arki engineer?",
   description:
     "Before any commercial conversation, we'll put you on a 30-min call with a senior engineer in your stack. No salespeople. Just a technical sanity check.",
-  // TODO(confirm): replace with real figures.
-  stats: [
-    { value: "20+", label: "Products shipped for clients", icon: "Package" },
-    { value: "6+", label: "Years average engineering experience", icon: "UserCheck" },
-    { value: "GMT+3", label: "Addis Ababa engineering hub", icon: "MapPin" },
-    { value: "14 days", label: "Average team onboarding time", icon: "Timer" },
-  ],
+  // TODO(real figures): the stat column is hidden while this list is empty. The old placeholders were
+  // 20+ products shipped, 6+ years average experience, GMT+3 hub, 14 days average onboarding.
+  stats: [] as { value: string; label: string; icon: string }[],
   cardTitle: "Tell us what you're working on.",
   cardText: "We'll respond within one business day with the right next step.",
   cta: { label: "Book a call", href: "/schedule-meeting" },

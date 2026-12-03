@@ -42,7 +42,8 @@ export default function Home() {
       <WhyArki />
       {/* Real projects from content/portfolio.ts. The sample ClientStories quotes are hidden. */}
       <SelectedWork projects={homeProjects()} />
-      <StatsBand {...stats} />
+      {/* Hidden while content/home.ts has no real figures (TODO). */}
+      {stats.items.length ? <StatsBand {...stats} /> : null}
       <Faq {...faq} />
       <CtaBand {...techExpertCta} />
       <HowWeStart />

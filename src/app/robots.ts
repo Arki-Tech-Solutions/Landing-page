@@ -20,6 +20,8 @@ const aiCrawlers = [
   "meta-externalagent", // Meta AI
   "Amazonbot",
   "DuckAssistBot",
+  "Bingbot", // Bing, and Copilot answers built on it
+  "Googlebot",
 ];
 
 /** /robots.txt: everything public may be crawled; hidden pages already answer with a 404. */

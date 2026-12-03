@@ -1,3 +1,5 @@
+import { jabir } from "./people/jabir-esmael";
+
 /**
  * Arki team members, shown in the home "Meet the team" section.
  *
@@ -14,6 +16,8 @@ export type TeamMember = {
   skills?: string[];
   photo?: string;
   linkedin?: string;
+  /** Path of the person's own profile page; the name links to it when set. */
+  profile?: string;
   /** Founder or wider team. Kept for reference; the section shows everyone in one mixed grid (array order). */
   group: "founder" | "team";
 };
@@ -31,12 +35,13 @@ export const teamIntro = {
 // Display order: founders and team mixed on purpose (Jabir first).
 export const team: TeamMember[] = [
   {
-    name: "Jabir Esmael",
+    name: jabir.name,
     role: "Chief Executive Officer",
-    bio: "Founder and full-stack engineer. Sets Arki's direction, leads client partnerships, and still writes code on the systems we ship.",
-    skills: ["Business strategy", "Client partnerships", "Product vision", "Full-stack engineering", "Enterprise systems"],
-    photo: "/team/jabir.jpg",
-    linkedin: "https://www.linkedin.com/in/oumburs9/",
+    bio: "Founder and full-stack engineer. Sets Arki's direction, leads client partnerships, and still ships code from first commit to production.",
+    skills: ["Strategy", "Partnerships", "Architecture", "Enterprise systems", "Cloud & DevOps"],
+    photo: jabir.photo,
+    linkedin: jabir.profiles[1].href,
+    profile: jabir.path,
     group: "founder",
   },
   {

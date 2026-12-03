@@ -180,6 +180,7 @@ export function NicheSolutions({ industry }: { industry: IndustryPage }) {
 
 /** Four plain stat columns. Values reuse the site-wide placeholder stats in home.ts. */
 export function IndustryStats() {
+  if (!contact.stats.length) return null; // no real figures yet (TODO in home.ts)
   return (
     <section className="py-16 lg:py-20 bg-white border-t border-gray-100">
       <Container>

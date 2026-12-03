@@ -8,6 +8,7 @@
 import type { Metadata } from "next";
 import { hideServiceSubPages, isHidden } from "./hidden";
 import { knownPaths } from "./known-paths";
+import { jabir } from "./people/jabir-esmael";
 import { landingRedirects } from "./services";
 import { site } from "./site";
 import { defaultOgImage } from "./urls";
@@ -23,6 +24,7 @@ export const staticPaths = [
   "/process",
   "/engagement-model",
   "/schedule-meeting",
+  jabir.path,
   "/privacy-policy",
   "/cookie-policy",
   "/privacy-choices",
@@ -47,6 +49,17 @@ export function indexablePaths(): string[] {
   );
 }
 
+/**
+ * When each page's content last changed (sitemap <lastmod>). Pages not listed use
+ * `siteUpdated`. Bump a date only when that page's content really changes: search engines
+ * stop trusting lastmod values that change on every deploy.
+ */
+export const siteUpdated = "2026-12-03";
+const contentUpdated: Record<string, string> = {
+  [jabir.path]: jabir.updated,
+};
+export const lastModified = (path: string): string => contentUpdated[path] ?? siteUpdated;
+
 type PageMetaInput = {
   /** Path of the page, e.g. "/portfolio/tumsa". Becomes the canonical URL. */
   path: string;
@@ -56,18 +69,23 @@ type PageMetaInput = {
   /** A page-specific preview image in /public. Falls back to the brand image. */
   image?: string;
   imageAlt?: string;
-  type?: "website" | "article";
+  type?: "website" | "article" | "profile";
+  /** Open Graph profile fields, for type "profile". */
+  profile?: { firstName: string; lastName: string; username?: string };
+  /** Use the title as is, without the " | Arki Tech Solutions" suffix the layout adds. */
+  absoluteTitle?: boolean;
 };
 
 /**
  * Metadata for one page: title, description, canonical URL, Open Graph and Twitter card.
  * Open Graph is replaced, not merged, between layout and page, so every field is set here.
  */
-export function pageMeta({ path, title, description, image, imageAlt, type = "website" }: PageMetaInput): Metadata {
+export function pageMeta({ path, title, description, image, imageAlt, type = "website", profile, absoluteTitle }: PageMetaInput): Metadata {
   const images = image ? [{ url: image, alt: imageAlt ?? title }] : [defaultOgImage];
-  const socialTitle = path === "/" ? title : `${title} | ${site.name}`;
+  const absolute = absoluteTitle || path === "/";
+  const socialTitle = absolute ? title : `${title} | ${site.name}`;
   return {
-    title: path === "/" ? { absolute: title } : title,
+    title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -78,6 +96,7 @@ export function pageMeta({ path, title, description, image, imageAlt, type = "we
       title: socialTitle,
       description,
       images,
+      ...(type === "profile" && profile ? profile : {}),
     },
     twitter: {
       card: "summary_large_image",

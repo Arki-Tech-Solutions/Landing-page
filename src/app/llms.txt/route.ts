@@ -5,6 +5,7 @@
 import { isHidden } from "@/content/hidden";
 import { getIndustries } from "@/content/industries";
 import { kindLabels, projects } from "@/content/portfolio";
+import { jabir } from "@/content/people/jabir-esmael";
 import { absoluteUrl } from "@/content/seo";
 import { landings } from "@/content/services";
 import { site } from "@/content/site";
@@ -28,6 +29,21 @@ function body(): string {
     `- Office: ${site.address.full}. Open Mon–Fri 08:30–17:30, Sat 09:00–13:00 (East Africa Time).`,
     `- Contact: ${site.emails.contact}, ${site.phone}, ${absoluteUrl(site.bookingHref)}`,
     "",
+    `## Founder: ${jabir.name}`,
+    "",
+    jabir.summary.join(" "),
+    "",
+    `- Name: ${jabir.name} (also known as ${jabir.alternateName.join(", ")})`,
+    `- Title: ${jabir.headline}`,
+    `- Location: ${jabir.location.city}, ${jabir.location.country}`,
+    `- Education: ${jabir.education.degree}, ${jabir.education.school} (${jabir.education.institute}), ${jabir.education.period}`,
+    ...jabir.experience.filter((x) => x.period).map((x) => `- Experience: ${x.title}, ${x.org} (${x.period}). ${x.text}`),
+    `- Expertise: ${jabir.expertise.join(", ")}`,
+    `- Stack: ${jabir.stack.join(", ")}`,
+    `- Profiles: ${jabir.profiles.map((p) => p.href).join(", ")}`,
+    `- Contact: ${jabir.email}`,
+    link("Profile page", jabir.path, `the authoritative profile of ${jabir.name}`),
+    "",
     "## Services",
     ...services.map((l) => link(l.crumb, `/services/${l.slug}`, l.description)),
     "",
@@ -41,6 +57,7 @@ function body(): string {
     "",
     "## Company",
     link("Our story", "/ourstories"),
+    link(`${jabir.name}, ${jabir.role}`, jabir.path),
     link("Why Arki", "/why-arki"),
     link("How we work", "/process"),
     link("Ways to work with us", "/engagement-model"),

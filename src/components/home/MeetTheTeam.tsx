@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContourLines } from "@/components/ui/ContourLines";
 import { Reveal } from "@/components/ui/Reveal";
 import { team, teamIntro, type TeamMember } from "@/content/team";
@@ -48,7 +49,7 @@ function MemberCard({ m, t }: { m: TeamMember; t: Theme }) {
           // eslint-disable-next-line @next/next/no-img-element -- local team photo
           <img
             src={m.photo}
-            alt={m.name}
+            alt={`${m.name}, ${m.role} at Arki Tech Solutions`}
             loading="lazy"
             decoding="async"
             className="h-full w-full object-cover contrast-[1.05] grayscale transition-[filter,scale] duration-700 ease-out group-hover:scale-[1.03] group-hover:contrast-100 group-hover:grayscale-0 group-focus-within:grayscale-0 motion-reduce:transition-none"
@@ -64,7 +65,13 @@ function MemberCard({ m, t }: { m: TeamMember; t: Theme }) {
       </div>
       <figcaption className="mt-5 flex items-start justify-between gap-3">
         <span>
-          <span className={`block font-heading text-lg font-bold ${t.name}`}>{m.name}</span>
+          {m.profile ? (
+            <Link href={m.profile} className={`block font-heading text-lg font-bold underline-offset-4 hover:underline ${t.name}`}>
+              {m.name}
+            </Link>
+          ) : (
+            <span className={`block font-heading text-lg font-bold ${t.name}`}>{m.name}</span>
+          )}
           <span className={`mt-1 block text-[13px] font-semibold leading-snug ${t.role}`}>{m.role}</span>
           {m.bio ? <span className={`mt-3 block text-sm leading-relaxed ${t.bio}`}>{m.bio}</span> : null}
           {m.skills?.length ? (

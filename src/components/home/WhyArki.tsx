@@ -10,7 +10,7 @@ function Point({ title, text }: { title: string; text: string }) {
         <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
       </div>
       <div>
-        <h4 className="text-white font-bold text-[17px] leading-tight mb-1.5 transition-colors duration-300 group-hover:text-primary-light">{title}</h4>
+        <h3 className="text-white font-bold text-[17px] leading-tight mb-1.5 transition-colors duration-300 group-hover:text-primary-light">{title}</h3>
         <p className="text-[#9ca3af] text-[15px] leading-relaxed max-w-sm transition-colors duration-300 group-hover:text-gray-300">{text}</p>
       </div>
     </div>

@@ -8,6 +8,7 @@ import type { Project } from "./portfolio";
 import { absoluteUrl, defaultOgImage } from "./urls";
 import { site } from "./site";
 import { team } from "./team";
+import { jabir } from "./people/jabir-esmael";
 
 const orgId = absoluteUrl("/#organization");
 const websiteId = absoluteUrl("/#website");
@@ -66,7 +67,12 @@ export function organizationSchema() {
     areaServed: [{ "@type": "Country", name: site.address.countryName }, { "@type": "Place", name: "Worldwide" }],
     knowsLanguage: ["en", "am", "om"],
     knowsAbout,
-    founder: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role })),
+    founder: [
+      { "@id": jabir.personId },
+      ...team
+        .filter((m) => m.group === "founder" && m.name !== jabir.name)
+        .map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, ...(m.linkedin ? { sameAs: [m.linkedin] } : {}) })),
+    ],
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -99,9 +105,81 @@ export function websiteSchema() {
   };
 }
 
+/* ------------------------------- Jabir Esmael ------------------------------- */
+
+const aau = { "@type": "CollegeOrUniversity", name: jabir.education.school, sameAs: "https://www.aau.edu.et" };
+
+/** Short Person node for the site-wide graph, so the founder @id resolves on every page. */
+function personSummarySchema() {
+  return {
+    "@type": "Person",
+    "@id": jabir.personId,
+    name: jabir.name,
+    alternateName: [...jabir.alternateName],
+    url: absoluteUrl(jabir.path),
+    jobTitle: [jabir.jobTitle, jabir.role],
+    worksFor: { "@id": orgId },
+    sameAs: jabir.profiles.map((p) => p.href),
+  };
+}
+
+/** The full Person, on his profile page. Same @id as the founder in the Organization. */
+export function personSchema() {
+  return {
+    ...personSummarySchema(),
+    givenName: jabir.givenName,
+    familyName: jabir.familyName,
+    image: absoluteUrl(jabir.photo),
+    description: jabir.summary.join(" "),
+    email: `mailto:${jabir.email}`,
+    address: { "@type": "PostalAddress", addressLocality: jabir.location.city, addressCountry: jabir.location.countryCode },
+    alumniOf: [
+      aau,
+      { "@type": "CollegeOrUniversity", name: jabir.education.institute, parentOrganization: aau },
+    ],
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: jabir.education.degree,
+      credentialCategory: "degree",
+      educationalLevel: "Bachelor's degree",
+      dateCreated: jabir.education.end,
+      recognizedBy: aau,
+    },
+    hasOccupation: {
+      "@type": "Occupation",
+      name: jabir.jobTitle,
+      occupationLocation: { "@type": "City", name: jabir.location.city },
+      skills: jabir.stack.join(", "),
+    },
+    knowsAbout: [...jabir.expertise, ...jabir.stack],
+    mainEntityOfPage: { "@id": jabir.profilePageId },
+  };
+}
+
+/** ProfilePage for /team/jabir-esmael, with the Person as its main entity. */
+export function profilePageGraph(title: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": jabir.profilePageId,
+        url: absoluteUrl(jabir.path),
+        name: title,
+        inLanguage: "en",
+        dateModified: jabir.updated,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": jabir.personId },
+        mainEntity: { "@id": jabir.personId },
+      },
+      personSchema(),
+    ],
+  };
+}
+
 /** Site-wide graph for the root layout. */
 export function siteGraph() {
-  return { "@context": "https://schema.org", "@graph": [organizationSchema(), websiteSchema()] };
+  return { "@context": "https://schema.org", "@graph": [organizationSchema(), websiteSchema(), personSummarySchema()] };
 }
 
 export function breadcrumbSchema(items: { label: string; href?: string }[]) {

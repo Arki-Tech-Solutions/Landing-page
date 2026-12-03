@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CompanyIcon } from "@/components/company/CompanyIcon";
 import { Reveal } from "@/components/ui/Reveal";
 import { about as a } from "@/content/company-story";
@@ -27,7 +28,15 @@ export function AboutHero() {
             {h.facts.map((f) => (
               <div key={f.label} className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[120px_1fr] sm:gap-4">
                 <dt className="text-sm font-semibold text-muted">{f.label}</dt>
-                <dd className="font-semibold leading-snug text-ink">{f.value}</dd>
+                <dd className="font-semibold leading-snug text-ink">
+                  {"href" in f && f.href ? (
+                    <Link href={f.href} className="text-primary underline-offset-4 hover:underline">
+                      {f.value}
+                    </Link>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

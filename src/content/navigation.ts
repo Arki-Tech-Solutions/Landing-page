@@ -376,6 +376,7 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = withoutHid
     heading: "Company",
     links: [
       { label: "Our Story", href: "/ourstories" },
+      { label: "Founder: Jabir Esmael", href: "/team/jabir-esmael" },
       { label: "Why Arki Tech", href: "/why-arki" },
       { label: "Portfolio", href: "/portfolio" },
       { label: "Life @ Arki Tech", href: "/life-at-arki-tech" },

@@ -22,6 +22,7 @@ export const about = {
     factsTitle: "At a glance",
     facts: [
       { label: "Company", value: "Arki Tech Solutions PLC, legally registered in Ethiopia" },
+      { label: "Founder & CEO", value: "Jabir Esmael", href: "/team/jabir-esmael" },
       { label: "Based in", value: "Kirkos, Addis Ababa: headquarters and engineering hub" },
       { label: "Team", value: "Seven people from Addis Ababa University: four founders and three specialists" },
       { label: "First project", value: "2023, BioFlex research" },

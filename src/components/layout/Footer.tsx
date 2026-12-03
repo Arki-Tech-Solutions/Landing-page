@@ -98,7 +98,7 @@ export function Footer() {
             })}
           </div>
           <div>
-            <h4 className={`mb-5 ${headingCls}`}>Get in touch</h4>
+            <h2 className={`mb-5 ${headingCls}`}>Get in touch</h2>
             <ContactList />
           </div>
         </div>
@@ -108,7 +108,7 @@ export function Footer() {
           <Brand />
           {footerColumns.map((col) => (
             <div key={col.heading} className="min-w-0">
-              <h4 className={`mb-5 ${headingCls}`}>{col.heading}</h4>
+              <h2 className={`mb-5 ${headingCls}`}>{col.heading}</h2>
               <ul className="space-y-3 text-sm">
                 {col.links.map((l) => (
                   <li key={l.href}>
@@ -121,7 +121,7 @@ export function Footer() {
             </div>
           ))}
           <div className="min-w-0">
-            <h4 className={`mb-5 ${headingCls}`}>Get in touch</h4>
+            <h2 className={`mb-5 ${headingCls}`}>Get in touch</h2>
             <ContactList />
           </div>
         </div>
@@ -136,7 +136,7 @@ export function Footer() {
             © {site.copyrightYear} {site.legalName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:gap-x-4 md:flex-nowrap">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 sm:gap-x-4 md:flex-nowrap">
             <Link href={legalLinks[0].href} className="whitespace-nowrap transition-colors hover:text-white">
               {legalLinks[0].label}
             </Link>
