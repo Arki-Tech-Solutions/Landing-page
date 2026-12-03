@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { eyebrowCls, wrap } from "@/components/company/story/kit";
 import { HomeContact } from "@/components/home/HomeContact";
 import { Breadcrumb } from "@/components/industries/Breadcrumb";
@@ -107,7 +108,7 @@ export default function JabirEsmaelPage() {
                     {x.title}, {x.org}
                   </h3>
                   {x.period ? <p className="mt-1 text-sm font-semibold text-primary">{x.period}</p> : null}
-                  <p className="mt-2 leading-relaxed text-muted">{x.text}</p>
+                  {x.text ? <p className="mt-2 leading-relaxed text-muted">{x.text}</p> : null}
                 </li>
               ))}
             </ol>
@@ -120,6 +121,13 @@ export default function JabirEsmaelPage() {
               <p className="mt-1 text-sm font-semibold text-primary">{e.period}</p>
               <p className="mt-2 leading-relaxed text-muted">
                 {e.school} ({e.institute})
+              </p>
+              <p className="mt-4 leading-relaxed text-muted">
+                Final-year project:{" "}
+                <Link href={e.project.href} className="font-semibold text-primary hover:text-primary-dark">
+                  {e.project.name}
+                </Link>
+                , with the {e.project.partner}.
               </p>
             </div>
           </div>

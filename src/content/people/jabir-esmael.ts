@@ -47,7 +47,7 @@ export const jabir = {
       title: "Software Developer",
       org: "Kanenus Technologies",
       period: "2024–2026",
-      text: "Worked on enterprise software and systems integration.",
+      text: "",
     },
   ],
 
@@ -60,6 +60,12 @@ export const jabir = {
     period: "2019–2024",
     start: "2019",
     end: "2024",
+    /** Final-year (graduation) project. */
+    project: {
+      name: "BioFlex",
+      href: "/portfolio/bioflex",
+      partner: "Ethiopian Artificial Intelligence Institute",
+    },
   },
 
   expertise: ["National-scale data platforms", "Enterprise systems (ERP)", "Government digital services", "System architecture"],
@@ -87,7 +93,7 @@ export const jabirFaq = [
   },
   {
     q: "Where did Jabir Esmael study?",
-    a: `He studied at ${jabir.education.school} (${jabir.education.institute}) from ${jabir.education.start} to ${jabir.education.end} and holds a ${jabir.education.degree}.`,
+    a: `He studied at ${jabir.education.school} (${jabir.education.institute}) from ${jabir.education.start} to ${jabir.education.end} and holds a ${jabir.education.degree}. His final-year project, ${jabir.education.project.name}, was done with the ${jabir.education.project.partner}.`,
   },
   {
     q: "What technologies does Jabir Esmael work with?",
