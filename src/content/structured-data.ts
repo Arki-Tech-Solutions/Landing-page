@@ -115,7 +115,6 @@ function personSummarySchema() {
     "@type": "Person",
     "@id": jabir.personId,
     name: jabir.name,
-    alternateName: [...jabir.alternateName],
     url: absoluteUrl(jabir.path),
     jobTitle: [jabir.jobTitle, jabir.role],
     worksFor: { "@id": orgId },

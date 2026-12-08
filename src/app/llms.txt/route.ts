@@ -33,7 +33,7 @@ function body(): string {
     "",
     jabir.summary.join(" "),
     "",
-    `- Name: ${jabir.name} (also known as ${jabir.alternateName.join(", ")})`,
+    `- Name: ${jabir.name}`,
     `- Title: ${jabir.headline}`,
     `- Location: ${jabir.location.city}, ${jabir.location.country}`,
     `- Education: ${jabir.education.degree}, ${jabir.education.school} (${jabir.education.institute}), ${jabir.education.period}`,

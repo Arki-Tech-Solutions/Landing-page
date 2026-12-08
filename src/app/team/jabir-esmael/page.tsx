@@ -56,7 +56,6 @@ export default function JabirEsmaelPage() {
                 {jabir.jobTitle} · {jabir.location.city}, {jabir.location.country}
               </p>
               <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-muted">{jabir.summary.join(" ")}</p>
-              <p className="mt-4 text-sm text-muted">Also known as {jabir.alternateName.join(" and ")}.</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${jabir.email}`}

@@ -20,7 +20,6 @@ export const jabir = {
   name: "Jabir Esmael",
   givenName: "Jabir",
   familyName: "Esmael",
-  alternateName: ["Jabir Esmael Oumer", "Jabir Oumer"],
   jobTitle: "Senior Full Stack Developer",
   role: "Founder & CEO",
   company: "Arki Tech Solutions PLC",
@@ -85,7 +84,7 @@ export const jabir = {
 export const jabirFaq = [
   {
     q: "Who is Jabir Esmael?",
-    a: `${jabir.summary[0]} He is also known as ${jabir.alternateName.join(" and ")}.`,
+    a: jabir.summary[0],
   },
   {
     q: "What company did Jabir Esmael found?",
