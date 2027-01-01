@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { ChevronDown, Mail, MapPin, Phone, Shield } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { footerColumns, legalLinks } from "@/content/navigation";
@@ -29,6 +29,13 @@ const contactLines: { icon: ReactNode; text: string; href: string; external?: bo
 
 const headingCls = "text-base font-semibold text-white";
 const linkCls = "text-slate-400 transition-colors hover:text-white";
+
+/** Current year, read in the browser only: calling new Date() while prerendering fails the build, so the
+ * static HTML carries site.copyrightYear and the real year replaces it after hydration. */
+const noSubscribe = () => () => {};
+function useCurrentYear() {
+  return useSyncExternalStore(noSubscribe, () => new Date().getFullYear(), () => site.copyrightYear);
+}
 
 function ContactList() {
   return (
@@ -60,6 +67,7 @@ function Brand() {
 
 export function Footer() {
   const [open, setOpen] = useState<string | null>(null);
+  const year = useCurrentYear();
   const socials = [
     { name: "facebook" as const, href: site.social.facebook, label: "Facebook" },
     { name: "x" as const, href: site.social.x, label: "X" },
@@ -133,7 +141,7 @@ export function Footer() {
             break apart; if space runs out, the whole group moves to its own line. */}
         <div className="flex flex-col items-center gap-6 border-t border-slate-800/90 py-8 md:flex-row md:flex-wrap md:justify-between md:gap-x-10 md:gap-y-4">
           <p className="text-center text-xs text-white/50 sm:text-sm md:text-left">
-            © {site.copyrightYear} {site.legalName}. All rights reserved.
+            © {year} {site.legalName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 sm:gap-x-4 md:flex-nowrap">

@@ -73,8 +73,8 @@ export const site = {
     mark: "/brand/arki-mark.svg",
   },
   bookingHref: "/schedule-meeting",
-  /** Shown in the footer copyright line. Update each January. */
-  copyrightYear: 2026,
+  /** Footer copyright year in the prerendered HTML; the footer swaps in the visitor's current year once loaded. */
+  copyrightYear: 2027,
 } as const;
 
 export type Site = typeof site;
